@@ -272,4 +272,160 @@
             align-items: center;
         }
 
-        .card-links a.btn-
+        .card-links a.btn-try {
+            color: var(--hover-yellow);
+        }
+
+        /* ----- قسم التواصل ----- */
+        .contact-section {
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .contact-section h2 {
+            font-size: 2.5rem;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        .contact-section h2 span {
+            color: var(--hover-yellow);
+            text-shadow: 0 0 10px rgba(250, 204, 21, 0.4);
+        }
+
+        .contact-section p {
+            color: #cccccc;
+            font-size: 1.1rem;
+            margin-bottom: 35px;
+        }
+
+        .contact-buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .contact-card {
+            display: inline-block;
+            padding: 14px 32px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1.5px solid rgba(250, 204, 21, 0.4);
+            border-radius: 12px;
+            backdrop-filter: blur(8px);
+            animation: yellowPulse 2.5s infinite alternate;
+        }
+
+        /* الوميض الأصفر الموحد للبوكسات */
+        @keyframes yellowPulse {
+            0% {
+                box-shadow: 0 0 8px rgba(250, 204, 21, 0.2);
+                border-color: rgba(250, 204, 21, 0.3);
+            }
+            100% {
+                box-shadow: 0 0 20px rgba(250, 204, 21, 0.55);
+                border-color: rgba(250, 204, 21, 0.85);
+            }
+        }
+
+        .contact-card:hover {
+            background-color: var(--hover-yellow) !important;
+            color: #121016 !important;
+            box-shadow: 0 0 25px var(--hover-yellow) !important;
+            transform: translateY(-5px) scale(1.03) !important;
+        }
+
+        /* ===== حركة الظهور عند التمرير (نزولاً وصعوداً) بشكل واضح وسلس ===== */
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(45px) scale(0.96);
+            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), 
+                        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+
+        .reveal-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 1.5rem 1rem;
+            }
+
+            header {
+                margin-bottom: 2.5rem;
+                margin-top: 1rem;
+            }
+
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            .subtitle {
+                font-size: 1.1rem;
+            }
+
+            .description {
+                font-size: 0.95rem;
+            }
+
+            .profile-img {
+                width: 105px;
+                height: 105px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <img src="profile.png" alt="Aisha Jawanh" class="profile-img">
+        <div class="badge">Welcome to my portfolio</div>
+        <h1>Hi, I'm <span>Aisha Jawanh</span></h1>
+        <div class="subtitle">Data Science & AI Engineering Student</div>
+        <p class="description">
+            Passionate about Artificial Intelligence, Generative AI Solutions, Exploratory Data Analysis, and converting complex data & ideas into practical applications.
+        </p>
+        <div class="cta-buttons">
+            <a href="#projects" class="btn btn-primary">View Projects</a>
+            <a href="https://github.com/Aisha-Husam-Jawanh" target="_blank" class="btn btn-secondary">GitHub</a>
+            <a href="https://www.linkedin.com/in/aisha-jawanh-34a497409" target="_blank" class="btn btn-secondary">LinkedIn</a>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="reveal-on-scroll">
+        <h2>About <span>Me</span></h2>
+        <p class="description">
+            Currently pursuing a degree in Data Science and AI Engineering. Specialized in building data analytics pipelines, Generative AI workflows, character consistency visual design, and structured Python development.
+        </p>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="reveal-on-scroll">
+        <h2>Tech <span>Stack</span></h2>
+        <div class="marquee-container">
+            <div class="marquee-track">
+                <span class="skill-tag">n8n Automation</span>
+                <span class="skill-tag">Multi
