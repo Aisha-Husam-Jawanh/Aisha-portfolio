@@ -199,7 +199,7 @@
       color: var(--accent);
     }
 
-    /* Hero Section with Animated Glow */
+    /* Hero Section with Pulsing Breathing Light Glow */
     .hero {
       position: relative;
       min-height: calc(100vh - 76px);
@@ -211,26 +211,34 @@
 
     .hero-glow {
       position: absolute;
-      bottom: -180px;
-      right: -120px;
-      width: 680px;
-      height: 520px;
-      background: radial-gradient(circle at 70% 70%, rgba(251, 207, 232, 0.7) 0%, rgba(219, 39, 119, 0.65) 32%, rgba(88, 28, 135, 0.35) 60%, transparent 75%);
-      filter: blur(50px);
+      bottom: -140px;
+      right: -80px;
+      width: 720px;
+      height: 560px;
+      background: radial-gradient(circle at 65% 65%, rgba(251, 207, 232, 0.88) 0%, rgba(244, 114, 182, 0.78) 28%, rgba(168, 85, 247, 0.45) 55%, transparent 75%);
+      filter: blur(55px);
       pointer-events: none;
       z-index: 0;
-      animation: floatGlow 7s ease-in-out infinite alternate;
-      will-change: transform;
+      animation: pulseGlow 3.6s ease-in-out infinite alternate;
+      will-change: opacity, transform, filter;
     }
 
-    @keyframes floatGlow {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(-25px, -20px) scale(1.08); }
+    @keyframes pulseGlow {
+      0% {
+        opacity: 0.28;
+        transform: scale(0.92) translate(15px, 15px);
+        filter: blur(65px) brightness(0.75);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1.1) translate(-20px, -20px);
+        filter: blur(45px) brightness(1.3);
+      }
     }
 
     html[dir="rtl"] .hero-glow {
       right: auto;
-      left: -120px;
+      left: -80px;
     }
 
     .hero-content {
@@ -266,7 +274,25 @@
       margin-bottom: 22px;
     }
 
-    .hero h1 span {
+    /* Name Hover to Pink Effect */
+    .hero-name {
+      display: block;
+      color: var(--text-primary);
+      cursor: default;
+      transition: color 0.3s ease, text-shadow 0.3s ease, transform 0.3s ease;
+    }
+
+    .hero-name:hover {
+      color: var(--accent);
+      text-shadow: 0 0 28px rgba(244, 114, 182, 0.65);
+      transform: translateX(4px);
+    }
+
+    html[dir="rtl"] .hero-name:hover {
+      transform: translateX(-4px);
+    }
+
+    .hero h1 .hero-role {
       display: block;
       color: #847a90;
       font-weight: 700;
@@ -286,21 +312,45 @@
       gap: 14px;
     }
 
-    /* Section Header (Without Dot) */
+    /* Section Header with Hover Color Change */
     .section-header {
       text-align: center;
       margin-bottom: 58px;
     }
 
     .section-header h2 {
+      display: inline-block;
       font-size: clamp(2.2rem, 4.5vw, 3.6rem);
       font-weight: 800;
       line-height: 1.15;
+      cursor: default;
+      transition: transform 0.3s ease;
     }
 
-    .section-header h2 span {
+    .section-header h2 .title-top {
+      display: block;
+      color: var(--text-primary);
+      transition: color 0.3s ease, text-shadow 0.3s ease;
+    }
+
+    .section-header h2 .title-sub {
       display: block;
       color: #847a90;
+      transition: color 0.3s ease, text-shadow 0.3s ease;
+    }
+
+    .section-header h2:hover {
+      transform: scale(1.03);
+    }
+
+    .section-header h2:hover .title-top {
+      color: var(--accent);
+      text-shadow: 0 0 26px rgba(244, 114, 182, 0.55);
+    }
+
+    .section-header h2:hover .title-sub {
+      color: var(--hover-yellow);
+      text-shadow: 0 0 22px rgba(250, 204, 21, 0.45);
     }
 
     /* Selected Projects Grid */
@@ -813,8 +863,8 @@
         </div>
 
         <h1>
-          <span style="color: var(--text-primary);" data-en="Aisha Jawanh" data-ar="عائشة جعوانة">Aisha Jawanh</span>
-          <span data-en="Data Science & AI Engineering" data-ar="علم البيانات وهندسة الذكاء الاصطناعي">Data Science & AI Engineering</span>
+          <span class="hero-name" data-en="Aisha Jawanh" data-ar="عائشة جعوانة">Aisha Jawanh</span>
+          <span class="hero-role" data-en="Data Science & AI Engineering" data-ar="علم البيانات وهندسة الذكاء الاصطناعي">Data Science & AI Engineering</span>
         </h1>
 
         <p data-en="Passionate about Artificial Intelligence, Generative AI Solutions, Exploratory Data Analysis, and converting complex data & ideas into practical applications."
@@ -835,8 +885,8 @@
     <div class="container">
       <div class="section-header reveal">
         <h2>
-          <span style="color: var(--text-primary);" data-en="Featured" data-ar="أعمال">Featured</span>
-          <span data-en="Projects" data-ar="مختارة">Projects</span>
+          <span class="title-top" data-en="Featured" data-ar="أعمال">Featured</span>
+          <span class="title-sub" data-en="Projects" data-ar="مختارة">Projects</span>
         </h2>
       </div>
 
@@ -1213,17 +1263,13 @@
 
       revealEls.forEach(el => observer.observe(el));
 
-      // Top Progress Bar & Subtle Hero Glow Parallax on Scroll
+      // Top Progress Bar
       const progress = document.getElementById('scrollProgress');
-      const glow = document.getElementById('heroGlow');
       window.addEventListener('scroll', () => {
         const scrollTop = window.scrollY;
         const docHeight = document.documentElement.scrollHeight - window.innerHeight;
         if (docHeight > 0) {
           progress.style.width = `${(scrollTop / docHeight) * 100}%`;
-        }
-        if (glow && scrollTop < 900) {
-          glow.style.transform = `translateY(${scrollTop * 0.18}px)`;
         }
       }, { passive: true });
     });
