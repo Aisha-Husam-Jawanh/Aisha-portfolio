@@ -348,7 +348,7 @@
       gap: 14px;
     }
 
-    /* Section Header with Hover Color Change */
+    /* Section Header with Dual Hover Color Change (Pink + Yellow) */
     .section-header {
       text-align: center;
       margin-bottom: 58px;
@@ -496,7 +496,7 @@
       color: var(--hover-yellow);
     }
 
-    /* About Section - Circular Avatar Without White Frame */
+    /* About Section - Circular Avatar Without White Frame & Dual Hover Title */
     .about {
       padding: 95px 0;
       border-top: 1px solid var(--border-subtle);
@@ -541,17 +541,35 @@
       font-weight: 800;
       margin-bottom: 18px;
       cursor: default;
-      transition: color 0.3s ease, text-shadow 0.3s ease, transform 0.3s ease;
+      transition: transform 0.3s ease;
+    }
+
+    .about-text h2 .about-word-1 {
+      color: var(--text-primary);
+      transition: color 0.3s ease, text-shadow 0.3s ease;
+    }
+
+    .about-text h2 .about-word-2 {
+      color: #847a90;
+      transition: color 0.3s ease, text-shadow 0.3s ease;
     }
 
     .about-text h2:hover {
-      color: var(--accent);
-      text-shadow: 0 0 28px rgba(244, 114, 182, 0.65);
       transform: translateX(4px);
     }
 
     html[dir="rtl"] .about-text h2:hover {
       transform: translateX(-4px);
+    }
+
+    .about-text h2:hover .about-word-1 {
+      color: var(--accent);
+      text-shadow: 0 0 26px rgba(244, 114, 182, 0.55);
+    }
+
+    .about-text h2:hover .about-word-2 {
+      color: var(--hover-yellow);
+      text-shadow: 0 0 22px rgba(250, 204, 21, 0.45);
     }
 
     .about-text p {
@@ -1173,7 +1191,10 @@
       </div>
 
       <div class="about-text">
-        <h2 data-en="About Aisha" data-ar="عن عائشة">About Aisha</h2>
+        <h2>
+          <span class="about-word-1" data-en="About" data-ar="عن">About</span>
+          <span class="about-word-2" data-en="Aisha" data-ar="عائشة">Aisha</span>
+        </h2>
         <p data-en="Currently pursuing a degree in Data Science and AI Engineering. Specialized in building data analytics pipelines, Generative AI workflows, character consistency visual design, and structured Python development."
            data-ar="طالبة في تخصص علم البيانات وهندسة الذكاء الاصطناعي. متخصصة في بناء مسارات تحليل البيانات، وأتمتة الذكاء الاصطناعي التوليدي، وتصميم الشخصيات المتسقة بصرياً، وتطوير حلول بايثون المنظمة.">
           Currently pursuing a degree in Data Science and AI Engineering. Specialized in building data analytics pipelines, Generative AI workflows, character consistency visual design, and structured Python development.
